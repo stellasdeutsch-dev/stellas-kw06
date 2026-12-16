@@ -142,7 +142,7 @@
     }).join('');
     var left = '<div class="check__media" aria-hidden="false">' +
       b.phones.map(function (p, i) { return '<div class="phone phone--' + (i + 1) + '"><img src="' + src(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async" width="540" height="1169"></div>'; }).join('') +
-      '<div class="photo check__person">' + img(b.person) + '</div></div>';
+      '</div>';
     var right = '<form class="check__form" novalidate><h2 class="metal check__title">' + b.title.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</h2>' +
       '<p class="script check__script">' + esc(b.script) + '</p><p class="check__text">' + md(b.text) + '</p>' + fields +
       '<button class="btn btn--block" type="submit"><span class="btn__glow" aria-hidden="true"></span><span class="btn__t">' + esc(b.button) + '</span>' + ic('fire', 'btn__ic') + '</button>' +
@@ -159,11 +159,11 @@
   }
   R.rules = function (b) {
     var ri = b.icons || [], k = 0;
-    function col(arr, cls) { return '<ul class="rules__col ' + cls + '">' + arr.map(function (t) { var n = ri[k++]; return '<li>' + (n ? chip(n) : STAR) + '<span class="rules__line" aria-hidden="true"></span><span class="rules__t">' + md(t) + '</span></li>'; }).join('') + '</ul>'; }
+    function col(arr, cls) { return '<ul class="rules__col ' + cls + '">' + arr.map(function (t) { var n = ri[k++]; return '<li>' + (n ? chip(n) : STAR) + '<span class="rules__t">' + md(t) + '</span></li>'; }).join('') + '</ul>'; }
     return '<section class="sec rules" id="' + b.id + '"><div class="rules__tiles" aria-hidden="true">' + tiles() + '</div><div class="wrap">' + head(b.script, b.title) +
       '<p class="lead">' + md(b.text) + '</p>' +
       '<div class="rules__stage">' + col(b.left, 'rules__col--l') +
-      '<div class="ring"><div class="ring__in">' + img(b.img) + '</div></div>' + col(b.right, 'rules__col--r') + '</div>' +
+      col(b.right, 'rules__col--r') + '</div>' +
       '<div class="rules__cta">' + btn(b.cta.label, b.cta.href) + '</div>' +
       '</div>' + decor('rules', 'media/decor-key.webp', 'decor--key') + '</section>';
   };
@@ -174,7 +174,7 @@
         '<span class="qa__ic">' + ic('plus', 'qa__plus') + ic('minus', 'qa__minus') + '</span></button><div class="qa__a"><div><p>' + md(it.a) + '</p></div></div></div>';
     }).join('');
     return '<section class="sec faq" id="' + b.id + '"><div class="wrap">' + head(b.script, b.title) +
-      '<div class="faq__grid"><div class="faq__list">' + items + '</div><div class="faq__person"><div class="photo">' + img(b.person) + '</div></div></div>' +
+      '<div class="faq__grid"><div class="faq__list">' + items + '</div></div>' +
       '</div>' + decor('faq', 'media/decor-scroll.webp', 'decor--scroll') + '</section>';
   };
 
@@ -189,7 +189,6 @@
     var icons = b.button.icons.map(function (n) { return ic(n); }).join('');
     return '<section id="' + b.id + '" class="sec author' + (b.flip ? ' author--flip' : '') + '"><div class="wrap"><div class="acard">' +
       '<span class="acard__tab" aria-hidden="true"></span>' +
-      '<div class="acard__photo">' + img(b.photo) + '</div>' +
       '<div class="acard__body"><h2 class="metal acard__title">' + b.title.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</h2>' +
       b.paras.map(function (p) { return '<p>' + md(p) + '</p>'; }).join('') +
       (b.chips ? '<ul class="chips">' + b.chips.map(function (c) { return '<li>' + ic(c.icon) + '<span>' + esc(c.text) + '</span></li>'; }).join('') + '</ul>' : '') +
@@ -353,7 +352,7 @@
 
   /* ---------- появление при прокрутке ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var els = D.querySelectorAll('.sh, .lead, .bc, .notch, .acard, .shot, .lvl, .ring, .calc__ring, .rules__col li, .qa, .faq__person, .collage__it, .chips li, .price__list li, .calc__list li, .phone--tilt, .check__person, .price__sum, .rev, .pains li');
+    var els = D.querySelectorAll('.sh, .lead, .bc, .notch, .acard, .shot, .lvl, .calc__ring, .rules__col li, .qa, .collage__it, .chips li, .price__list li, .calc__list li, .phone--tilt, .price__sum, .rev, .pains li');
     els.forEach(function (el) { var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0; el.style.transitionDelay = Math.min(sib, 7) * 80 + 'ms'; });
     els.forEach(function (el) { el.classList.add('rv'); });
     var io = new IntersectionObserver(function (en) {
