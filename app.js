@@ -1,5 +1,5 @@
 /* Сборщик страницы (шаблон №06): читает window.SITE из content.js и рисует блоки.
-   Блоки gift, reviews, нижняя плашка покупки и подсказка для браузера Instagram добавлены для Stellas. */
+   Блоки gift, reviews, нижняя плашка покупки добавлены для Stellas. */
 (function () {
   var S = window.SITE, D = document;
   var PAGE = D.body.getAttribute('data-page') || 'full';
@@ -99,11 +99,11 @@
     }
     return '<section class="hero" id="' + b.id + '">' +
       '<div class="hero__bg" style="background-image:url(' + src(b.bg) + ')" aria-hidden="true"></div>' +
-      '<div class="wrap hero__in">' +
+      '<div class="wrap hero__in">' + gift(S.gift) +
       '<div class="hero__mtitle metal" aria-hidden="true">' + b.left.title.concat(b.right.title).map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' +
       side(b.left, 'hero__side--l') + side(b.right, 'hero__side--r') +
-      '<div class="hero__person photo">' + img(b.person, '', true) + '</div>' +
-      (b.object ? '<img class="hero__obj" src="' + src(b.object.src) + '" width="' + b.object.w + '" height="' + b.object.h + '" alt="' + esc(b.object.alt || '') + '" loading="lazy" decoding="async">' : '') +
+      '<div class="hero__mac"><img class="hero__screen" src="' + src(b.mockup.src) + '" width="' + b.mockup.w + '" height="' + b.mockup.h + '" alt="' + esc(b.mockup.alt) + '" fetchpriority="high" decoding="async">' +
+      (b.object ? '<img class="hero__obj" src="' + src(b.object.src) + '" width="' + b.object.w + '" height="' + b.object.h + '" alt="' + esc(b.object.alt || '') + '" loading="lazy" decoding="async">' : '') + '</div>' +
       R.marquee({ hero: true }) +
       '<p class="hero__text">' + md(b.text) + '</p>' +
       '<div class="hero__cta">' + btn(b.cta.label, link(b.cta.href), 'btn--xl') + (b.cta.note ? '<p class="hero__note">' + esc(b.cta.note) + '</p>' : '') + '</div>' +
@@ -263,11 +263,7 @@
   };
 
   function gift(g) {
-    return '<div class="gift"><div class="wrap gift__in"><a class="btn gift__btn" href="' + esc(link(g.link)) + '"' + ext(link(g.link)) + '><span class="btn__glow" aria-hidden="true"></span>' + ic('book', 'btn__ic') + '<span class="btn__t">' + esc(g.label) + '</span>' + ic('telegram', 'btn__ic') + '</a><p class="gift__note">' + esc(g.note) + '</p></div></div>';
-  }
-  function inapp(x) {
-    if (!/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent) && !/[?&]inapp=1/.test(location.search)) return '';
-    return '<div class="inapp" role="note"><p>' + md(x.text) + '</p><button type="button" class="inapp__copy">' + esc(x.copy) + '</button></div>';
+    return '<div class="gift"><a class="btn gift__btn" href="' + esc(link(g.link)) + '"' + ext(link(g.link)) + '><span class="btn__glow" aria-hidden="true"></span>' + ic('book', 'btn__ic') + '<span class="btn__t">' + esc(g.label) + '</span>' + ic('telegram', 'btn__ic') + '</a><p class="gift__note">' + esc(g.note) + '</p></div>';
   }
   function buybar(x) {
     return '<div class="buybar"><p class="buybar__t"><b>' + esc(x.name) + '</b><span>' + esc(x.sub) + '</span></p><a class="buybar__btn" href="' + esc(link(x.link)) + '"' + ext(link(x.link)) + '>' + esc(x.label) + ic('fire') + '</a></div>';
@@ -280,7 +276,7 @@
 
   /* ---------- сборка ---------- */
   D.documentElement.lang = S.lang;
-  var html = gift(S.gift) + inapp(S.inapp) + '<div class="top">' + R.header() + '<main>' + S.blocks.filter(visible).map(function (b) { return R[b.type] ? R[b.type](b) : ''; }).join('') + '</main>' +
+  var html = '<div class="top">' + R.header() + '<main>' + S.blocks.filter(visible).map(function (b) { return R[b.type] ? R[b.type](b) : ''; }).join('') + '</main>' +
     '<footer class="ftr"><div class="wrap">' + esc(S.footer) + '</div></footer></div>' + buybar(S.buybar);
   D.getElementById('app').innerHTML = html;
 
@@ -331,14 +327,6 @@
   var utm = [];
   new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_/.test(k)) utm.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); });
   if (utm.length) D.querySelectorAll('a[href*="app.lava.top"]').forEach(function (a) { a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + utm.join('&'); });
-
-  /* ---------- подсказка в браузере Instagram ---------- */
-  var copy = D.querySelector('.inapp__copy');
-  if (copy) copy.addEventListener('click', function () {
-    var done = function () { copy.textContent = S.inapp.copied; };
-    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () { prompt(S.inapp.copy, location.href); });
-    else prompt(S.inapp.copy, location.href);
-  });
 
   /* ---------- нижняя плашка покупки: видна между первым экраном и ценой ---------- */
   var bar = D.querySelector('.buybar');

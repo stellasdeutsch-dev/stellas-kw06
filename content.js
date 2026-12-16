@@ -51,11 +51,11 @@ window.SITE = {
       "type": "hero",
       "id": "top",
       "bg": "media/hero-bg.webp",
-      "person": { "src": "media/anya-hero.webp", "w": 900, "h": 1200, "pos": "50% 30%", "alt": "Девушка с книгами улыбается (стоковое фото)" },
+      "mockup": { "src": "media/macbook.webp", "w": 1600, "h": 965, "alt": "Платформа Stellas на MacBook: главная страница с фильмами, подкастами и книгами" },
       "left": { "script": "deutsch", "title": ["Немецкий", "для жизни"] },
       "right": { "script": "по-русски", "title": ["от A0", "до C1"] },
       "text": "Для тех, кто переехала или едет в **Германию и Австрию**. Врач, Jobcenter, аренда, работа: **что учить сегодня, уже расписано**.",
-      "cta": { "label": "Открыть доступ", "href": "buy", "note": "Один платёж, доступ навсегда" },
+      "cta": { "label": "Открыть доступ", "href": "buy" },
       "object": { "src": "media/obj-books.webp", "w": 554, "h": 333, "alt": "" }
     },
     { "type": "marquee" },
@@ -307,11 +307,6 @@ window.SITE = {
   ],
 
   "buybar": { "name": "Stellas A0–C1", "sub": "Доступ навсегда", "label": "Открыть доступ", "link": "buy" },
-  "inapp": {
-    "text": "Ты в браузере Instagram. Apple Pay здесь не работает: нажми **⋯** и выбери **“Открыть в браузере”**.",
-    "copy": "Скопировать ссылку",
-    "copied": "Ссылка скопирована"
-  },
   "footer": "© 2026 Stellas Deutsch",
   "decor": {
     "bento": { "src": "media/obj-cards.webp", "w": 434, "h": 319 },

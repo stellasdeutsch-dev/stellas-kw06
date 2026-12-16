@@ -5,7 +5,6 @@
 
 | Файл | Ролик Pexels |
 |---|---|
-| anya-hero.webp | 7026659 |
 | anya-check.webp | 7026690 |
 | anya-faq.webp | 7026677 |
 | anya-card.webp | 7026567 |
