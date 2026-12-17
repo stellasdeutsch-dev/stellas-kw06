@@ -302,7 +302,6 @@ window.SITE = {
     { "type": "marquee", "footer": true }
   ],
 
-  "buybar": { "name": "Stellas A0–C1", "sub": "Доступ навсегда", "label": "Открыть доступ", "link": "buy" },
   "footer": "© 2026 Stellas Deutsch",
   "decor": {
     "bento": { "src": "media/obj-cards.webp", "w": 434, "h": 319 },
