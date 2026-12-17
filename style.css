@@ -674,3 +674,18 @@ button { font: inherit; color: inherit; }
   .check__media .phone--1 { left: calc(50% - 146px); }
   .check__media .phone--2 { top: 46px; left: calc(50% + 6px); }
 }
+
+/* ===== платформа на устройствах ===== */
+.devs .wrap { width: min(var(--wrap-wide), 100% - 32px); }
+.devs__grid { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 18px; align-items: stretch; }
+.dev { margin: 0; display: flex; flex-direction: column; background: var(--card); border: 1px solid #2b2e2f; border-radius: 14px; padding: 30px 22px 22px; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.dev:hover { transform: translateY(-5px); box-shadow: 0 20px 34px -16px rgba(0,0,0,.85); }
+.dev__pic { flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+.dev__pic img { display: block; width: 100%; height: auto; max-width: 400px; transition: transform .5s var(--ease); }
+.dev--wide .dev__pic img { max-width: 520px; }
+.dev:hover .dev__pic img { transform: scale(1.03); }
+.dev figcaption { margin-top: 22px; font-size: 14px; line-height: 1.45; color: #b9b9b9; text-align: center; }
+.dev figcaption b { color: var(--peach-2); }
+@media (max-width: 960px) { .devs__grid { grid-template-columns: 1fr 1fr; } .dev--wide { grid-column: 1 / -1; order: -1; } }
+@media (max-width: 760px) { .devs__grid { grid-template-columns: 1fr; } .dev { padding: 24px 18px 20px; } .dev__pic img, .dev--wide .dev__pic img { max-width: 340px; } }
+@media (prefers-reduced-motion: reduce) { .dev, .dev__pic img { transition: none; } .dev:hover, .dev:hover .dev__pic img { transform: none; } }
