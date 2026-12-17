@@ -689,3 +689,18 @@ button { font: inherit; color: inherit; }
 @media (max-width: 960px) { .devs__grid { grid-template-columns: 1fr 1fr; } .dev--wide { grid-column: 1 / -1; order: -1; } }
 @media (max-width: 760px) { .devs__grid { grid-template-columns: 1fr; } .dev { padding: 24px 18px 20px; } .dev__pic img, .dev--wide .dev__pic img { max-width: 340px; } }
 @media (prefers-reduced-motion: reduce) { .dev, .dev__pic img { transition: none; } .dev:hover, .dev:hover .dev__pic img { transform: none; } }
+
+/* ===== что это за платформа ===== */
+.platform .wrap { width: min(var(--wrap-wide), 100% - 32px); }
+.platform__lead { max-width: none; text-align: center; margin: 0 auto 36px; }
+.platform__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.plat { margin: 0; text-align: center; transition: transform .4s var(--ease); }
+.plat:hover { transform: translateY(-6px); }
+.plat__phone { border: 6px solid #202224; border-radius: 28px; overflow: hidden; background: #fff; aspect-ratio: 390 / 844; }
+.plat__phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s var(--ease); }
+.plat:hover .plat__phone img { transform: scale(1.03); }
+.plat figcaption { margin-top: 14px; font-size: 14px; line-height: 1.45; color: #b9b9b9; }
+.plat figcaption b { color: var(--peach-2); }
+@media (max-width: 960px) { .platform__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .platform__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .plat:last-child { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; } }
+@media (prefers-reduced-motion: reduce) { .plat, .plat__phone img { transition: none; } .plat:hover, .plat:hover .plat__phone img { transform: none; } }
