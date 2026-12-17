@@ -111,16 +111,16 @@ window.SITE = {
       "columns": [
         [
           { "kind": "accent", "big": "186", "text": "**гайдов по грамматике**", "small": "и интерактивы с тестами" },
-          { "kind": "image", "img": "media/nt-main.webp", "icon": "book", "text": "**Объяснения на русском**: таблица, видео и упражнение с ответами" },
-          { "kind": "image", "img": "media/nt-wheel.webp", "icon": "cards", "text": "**Повторение слов** на 10 ступенях, таймер и трекер привычек" }
+          { "kind": "image", "img": "media/mk-gram.webp", "icon": "book", "text": "**Объяснения на русском**: таблица, видео и упражнение с ответами" },
+          { "kind": "image", "img": "media/mk-main.webp", "icon": "cards", "text": "**Повторение слов** на 10 ступенях, таймер и трекер привычек" }
         ],
         [
-          { "kind": "image", "img": "media/nt-lex.webp", "icon": "plane", "text": "**Ситуации из жизни**: врач, аренда, банк, прописка, Kita" },
+          { "kind": "image", "img": "media/mk-lex.webp", "icon": "plane", "text": "**Ситуации из жизни**: врач, аренда, банк, прописка, Kita" },
           { "kind": "accent", "big": "74", "text": "**сценария в Gemini**", "small": "говоришь с ИИ вслух" },
-          { "kind": "image", "img": "media/nt-gallery.webp", "icon": "mic", "text": "**Разговор с ИИ**: звонок в практику, Jobcenter, скорая" }
+          { "kind": "image", "img": "media/mk-newlex.webp", "icon": "mic", "text": "**Разговор с ИИ**: звонок в практику, Jobcenter, скорая" }
         ],
         [
-          { "kind": "image", "tall": true, "img": "media/nt-tall.webp", "icon": "cap", "text": "**Экзамены Goethe, telc, ÖSD.** Около 445 страниц, пробники и mp3: аудио звучит столько раз, сколько на экзамене. Где сдавать в Казахстане и Узбекистане." },
+          { "kind": "image", "tall": true, "img": "media/mk-tall.webp", "icon": "cap", "text": "**Экзамены Goethe, telc, ÖSD.** Около 445 страниц, пробники и mp3: аудио звучит столько раз, сколько на экзамене. Где сдавать в Казахстане и Узбекистане." },
           { "kind": "accent", "big": "36", "text": "**профессий**", "small": "около 880 фраз для работы" }
         ]
       ]
